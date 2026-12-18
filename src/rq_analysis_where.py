@@ -1,5 +1,6 @@
 import pandas as pd
 import plotly.express as px
+from src.visual_style import apply_chart_style, COLOUR_PALETTE
 
 # Load cleaned dataset
 listings_clean = pd.read_csv("data/cleaned_data/listings_clean.csv")
@@ -15,132 +16,6 @@ for column in date_columns:
 
 print("Dataset loaded successfully!")
 print(listings_clean.shape)
-
-# # Count Airbnb listings in each neighbourhood
-# neighbourhood_counts = (
-#     listings_clean
-#     .groupby("neighbourhood_cleansed")
-#     .size()
-#     .reset_index(name="listing_count")
-#     .sort_values("listing_count", ascending=True)
-# )
-
-# # Create bar chart
-# fig_neighbourhood = px.bar(
-#     neighbourhood_counts,
-#     x="listing_count",
-#     y="neighbourhood_cleansed",
-#     orientation="h",
-#     title="Airbnb Listings by Copenhagen Neighbourhood",
-#     labels={
-#         "listing_count": "Number of Listings",
-#         "neighbourhood_cleansed": "Neighbourhood"
-#     },
-#     text="listing_count"
-# )
-
-# fig_neighbourhood.update_layout(
-#     height=650,
-#     width=1100
-# )
-
-# fig_neighbourhood.show()
-
-# # Geographical distribution of Airbnb listings
-# fig_map = px.scatter_map(
-#     listings_clean,
-#     lat="latitude",
-#     lon="longitude",
-#     color="neighbourhood_cleansed",
-#     hover_name="neighbourhood_cleansed",
-#     zoom=11,
-#     height=850,
-#     title="Geographical Distribution of Airbnb Listings in Copenhagen"
-# )
-
-# fig_map.update_layout(
-#     map=dict(
-#         center=dict(lat=55.6804, lon=12.5585),
-#         zoom=11,
-#         style="open-street-map"
-#     ),
-#     width=1200,
-#     margin=dict(l=10, r=10, t=60, b=10),
-#     legend_title="Neighbourhood"
-# )
-
-# fig_map.show()
-
-# # Calculate room type percentages by neighbourhood
-# room_type_percentages = (
-#     pd.crosstab(
-#         listings_clean["neighbourhood_cleansed"],
-#         listings_clean["room_type"],
-#         normalize="index"
-#     ) * 100
-# ).round(2)
-
-# # Create 100% stacked bar chart
-# fig_room_types = px.bar(
-#     room_type_percentages.reset_index(),
-#     x="neighbourhood_cleansed",
-#     y=[
-#         "Entire home/apt",
-#         "Private room",
-#         "Shared room"
-#     ],
-#     title="Room Type Distribution Across Copenhagen Neighbourhoods",
-#     labels={
-#         "neighbourhood_cleansed": "Neighbourhood",
-#         "value": "Percentage of Listings (%)",
-#         "variable": "Room Type"
-#     },
-#     barmode="stack"
-# )
-
-# fig_room_types.update_layout(
-#     yaxis=dict(title="Percentage of Listings (%)", range=[0, 100]),
-#     xaxis=dict(title="Neighbourhood", tickangle=-45),
-#     height=650,
-#     width=1200,
-#     legend_title="Room Type"
-# )
-
-# fig_room_types.show()
-
-
-# # Calculate host type percentages by neighbourhood
-# host_type_percentages = (
-#     pd.crosstab(
-#         listings_clean["neighbourhood_cleansed"],
-#         listings_clean["host_type"],
-#         normalize="index"
-#     ) * 100
-# ).round(2)
-
-# # Create stacked bar chart
-# fig_host_types = px.bar(
-#     host_type_percentages.reset_index(),
-#     x="neighbourhood_cleansed",
-#     y=["Single-listing host", "Multi-listing host"],
-#     title="Host Type Distribution Across Copenhagen Neighbourhoods",
-#     labels={
-#         "neighbourhood_cleansed": "Neighbourhood",
-#         "value": "Percentage of Listings (%)",
-#         "variable": "Host Type"
-#     },
-#     barmode="stack"
-# )
-
-# fig_host_types.update_layout(
-#     yaxis=dict(title="Percentage of Listings (%)", range=[0, 100]),
-#     xaxis=dict(title="Neighbourhood", tickangle=-45),
-#     height=650,
-#     width=1200,
-#     legend_title="Host Type"
-# )
-
-# fig_host_types.show()
 
 def create_neighbourhood_chart(data=listings_clean):
 
@@ -166,7 +41,7 @@ def create_neighbourhood_chart(data=listings_clean):
     )
 
     fig.update_layout(height=650)
-
+    fig = apply_chart_style(fig)
     return fig
 
 def create_map(data=listings_clean):
@@ -192,7 +67,7 @@ def create_map(data=listings_clean):
         margin=dict(l=10, r=10, t=60, b=10),
         legend_title="Neighbourhood"
     )
-
+    fig = apply_chart_style(fig)
     return fig
 
 
@@ -219,7 +94,8 @@ def create_room_type_chart(data=listings_clean):
             "value": "Percentage of Listings (%)",
             "variable": "Room Type"
         },
-        barmode="stack"
+        barmode="stack",
+        color_discrete_sequence=COLOUR_PALETTE
     )
 
     fig.update_layout(
@@ -228,7 +104,7 @@ def create_room_type_chart(data=listings_clean):
         height=650,
         legend_title="Room Type"
     )
-
+    fig = apply_chart_style(fig)
     return fig
 
 def create_host_type_chart(data=listings_clean):
@@ -254,7 +130,8 @@ def create_host_type_chart(data=listings_clean):
             "value": "Percentage of Listings (%)",
             "variable": "Host Type"
         },
-        barmode="stack"
+        barmode="stack",
+        color_discrete_sequence=COLOUR_PALETTE
     )
 
     fig.update_layout(
@@ -264,6 +141,7 @@ def create_host_type_chart(data=listings_clean):
         legend_title="Host Type"
     )
 
+    fig = apply_chart_style(fig)
     return fig
 
 if __name__ == "__main__":

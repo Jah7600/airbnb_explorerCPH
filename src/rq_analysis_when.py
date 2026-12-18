@@ -2,6 +2,7 @@ import pandas as pd
 import plotly.express as px
 from pathlib import Path
 from src.rq_analysis_where import listings_clean
+from src.visual_style import apply_chart_style, COLOUR_PALETTE
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "cleaned_data"
@@ -73,7 +74,7 @@ def create_weekly_availability_chart(data=weekly_data):
             tickvals=[week],
             tickformat="%d %b %Y"
         )
-
+    fig = apply_chart_style(fig)
     return fig
 
 
@@ -85,6 +86,7 @@ def create_weekly_price_chart(data=weekly_data):
         x="week_start",
         y="median_price",
         color="neighbourhood_cleansed",
+        color_discrete_sequence=COLOUR_PALETTE,
         labels={
             "week_start": "Week starting",
             "median_price": "Median price (DKK)",
@@ -109,7 +111,7 @@ def create_weekly_price_chart(data=weekly_data):
             tickvals=[week],
             tickformat="%d %b %Y"
         )
-
+    fig = apply_chart_style(fig)
     return fig
 
 
@@ -123,7 +125,7 @@ def create_score_heatmap(data=score_data):
             values="score"
         ),
         aspect="auto",
-        color_continuous_scale="RdYlGn",
+        color_continuous_scale="Cividis",       # color blind safe 
         zmin=0,
         zmax=10,
         labels={
@@ -134,7 +136,7 @@ def create_score_heatmap(data=score_data):
     )
 
     fig.update_layout(template="plotly_white")
-
+    fig = apply_chart_style(fig)
     return fig
 
 # category-based recommendations
@@ -186,7 +188,7 @@ def get_best_stay(category="Best value", data=score_data):
     availability_text = (
     f"about 1 in {availability_ratio} places are still free to book."
     if availability_ratio else "no places are currently available"
-)
+)    
     
     return (
     f"Stay in {neighbourhood} during the "
