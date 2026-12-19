@@ -164,9 +164,7 @@ html.Hr(),
         html.Div([
             html.H3("Host Types Across Neighbourhoods"),
             chart_description(
-                chart_description(
                     "Look at how many properties are offered by single and multiple-property hosts."
-                ),
             ),
             dcc.Graph(id="host-type-chart", figure=create_host_type_chart())
         ], style={"width": "49%"})

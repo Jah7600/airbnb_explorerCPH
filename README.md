@@ -162,7 +162,7 @@ python app.py
 Open the following address in your browser:
 
 ```text
-http://127.0.0.1:8050/
+http://127.0.0.1:8051/
 ```
 
 The dashboard displays the Airbnb visualizations in an interactive web interface.

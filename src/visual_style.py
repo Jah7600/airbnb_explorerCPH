@@ -1,13 +1,19 @@
 
 import plotly.express as px
 
-# Consistent font settings
 FONT_FAMILY = "Arial, sans-serif"
 
-# Accessible categorical colour palette
 COLOUR_PALETTE = px.colors.qualitative.Safe
+ROOM_COLORS = {
+    "Entire home/apt": "#0072B2",
+    "Private room": "#E69F00",
+    "Shared room": "#009E73"
+}
 
-# Common styling function for all charts
+HOST_COLORS = {
+    "Single-listing host": "#0072B2",
+    "Multi-listing host": "#E69F00"
+}
 def apply_chart_style(fig, title=None):
 
     fig.update_layout(

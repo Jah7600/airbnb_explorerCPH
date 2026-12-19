@@ -87,12 +87,28 @@ def create_weekly_price_chart(data=weekly_data):
         y="median_price",
         color="neighbourhood_cleansed",
         color_discrete_sequence=COLOUR_PALETTE,
+          line_dash_sequence=[
+            "solid", "dot", "dash", "longdash",
+            "dashdot", "longdashdot"
+        ],
+        symbol="neighbourhood_cleansed",
+        symbol_sequence=[
+            "circle", "square", "diamond", "cross",
+            "x", "triangle-up", "triangle-down",
+            "triangle-left", "triangle-right",
+            "star", "hexagon"
+        ],
         labels={
             "week_start": "Week starting",
             "median_price": "Median price (DKK)",
             "neighbourhood_cleansed": "Neighbourhood"
         },
         markers=True
+    )
+
+    fig.update_traces(
+        line=dict(width=2.5),
+        marker=dict(size=6)
     )
 
     fig.update_layout(
@@ -113,7 +129,6 @@ def create_weekly_price_chart(data=weekly_data):
         )
     fig = apply_chart_style(fig)
     return fig
-
 
 
 def create_score_heatmap(data=score_data):
