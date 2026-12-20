@@ -1,11 +1,8 @@
 import pandas as pd
 import plotly.express as px
-from src.visual_style import apply_chart_style, COLOUR_PALETTE
+from src.visual_style import apply_chart_style, COLOUR_PALETTE, ROOM_COLORS, HOST_COLORS
 
-# Load cleaned dataset
 listings_clean = pd.read_csv("data/cleaned_data/listings_clean.csv")
-
-# Convert date columns back to datetime
 date_columns = ["last_scraped", "first_review", "last_review"]
 
 for column in date_columns:
@@ -52,8 +49,10 @@ def create_map(data=listings_clean):
         lon="longitude",
         color="neighbourhood_cleansed",
         hover_name="neighbourhood_cleansed",
+        color_discrete_sequence=COLOUR_PALETTE,
         zoom=11,
-        height=850,
+        height=800,
+        opacity=0.6,
         title="Geographical Distribution of Airbnb Listings in Copenhagen"
     )
 
@@ -63,7 +62,7 @@ def create_map(data=listings_clean):
             zoom=11,
             style="open-street-map"
         ),
-        height=850,
+        height=800,
         margin=dict(l=10, r=10, t=60, b=10),
         legend_title="Neighbourhood"
     )
@@ -95,8 +94,7 @@ def create_room_type_chart(data=listings_clean):
             "variable": "Room Type"
         },
         barmode="stack",
-        color_discrete_sequence=COLOUR_PALETTE
-    )
+        color_discrete_map=ROOM_COLORS    )
 
     fig.update_layout(
         yaxis=dict(title="Percentage of Listings (%)", range=[0, 100]),
@@ -131,7 +129,8 @@ def create_host_type_chart(data=listings_clean):
             "variable": "Host Type"
         },
         barmode="stack",
-        color_discrete_sequence=COLOUR_PALETTE
+        # color_discrete_sequence=COLOUR_PALETTE
+        color_discrete_map=HOST_COLORS
     )
 
     fig.update_layout(
